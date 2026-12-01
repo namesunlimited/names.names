@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://random-names.netlify.app/sitemap.xml

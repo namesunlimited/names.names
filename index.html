@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Random Names: Names by Country</title><meta name="description" content="Browse boy, girl, random and last names from 28 countries, with meanings, origins and notes on how names work in each place.">
+<link rel="canonical" href="https://random-names.netlify.app/"><style>
+:root{--bg:#fff;--ink:#16181d;--mut:#667085;--line:#e6e8ee;--soft:#f5f6f9;--acc:#3b5bdb;--accs:#edf1ff}
+@media(prefers-color-scheme:dark){:root{--bg:#10131a;--ink:#eef0f5;--mut:#9aa3b5;--line:#252b38;--soft:#181c26;--acc:#8ba3ff;--accs:#1d2540}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.w{max-width:960px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}header .w{display:flex;justify-content:space-between;align-items:center;height:60px}
+.logo{font-weight:700;font-size:19px;letter-spacing:-.02em}nav a{color:var(--mut);margin-left:20px;font-size:15px}nav a:hover{color:var(--ink)}
+.crumbs{color:var(--mut);font-size:14px;margin:26px 0 6px}.crumbs a:hover{color:var(--ink)}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.15;letter-spacing:-.03em;margin:6px 0 10px}
+.lead{color:var(--mut);max-width:60ch;margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:0 0 40px}
+.card{display:block;border:1px solid var(--line);border-radius:14px;padding:18px;transition:border-color .15s,background .15s}
+.card:hover{border-color:var(--acc);background:var(--accs)}.card b{display:block;font-size:17px}.card span{color:var(--mut);font-size:14px}
+.tools{position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:5;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=search]{flex:1;min-width:200px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:11px 14px;font:inherit}
+.btn{border:0;background:var(--acc);color:#fff;border-radius:12px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer}
+.btn.alt{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.az{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.az button{border:1px solid var(--line);background:none;color:var(--mut);border-radius:8px;min-width:32px;height:32px;cursor:pointer;font:inherit;font-size:14px}
+.az button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+#pick{display:none;margin:18px 0 0;padding:16px 18px;border-radius:14px;background:var(--accs);font-size:20px;font-weight:600}#pick small{display:block;color:var(--mut);font-size:14px;font-weight:400}
+#count{color:var(--mut);font-size:14px;margin:18px 0 8px}
+ul#list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 28px}
+#list li{padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}#list li:hover b{color:var(--acc)}
+#list b{font-size:17px}#list small{display:block;color:var(--mut);font-size:14px}#list li[hidden]{display:none}
+.more{display:block;margin:26px auto}.ad{min-height:100px;margin:28px 0}
+.copy{margin:40px 0}.copy h2{font-size:24px;letter-spacing:-.02em}.copy p,.copy li{max-width:70ch}
+footer{border-top:1px solid var(--line);margin-top:60px;padding:28px 0;color:var(--mut);font-size:14px}
+.copy table{display:block;overflow-x:auto;max-width:100%;border-collapse:collapse;font-size:15px;margin:16px 0}.copy th,.copy td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}.copy th{background:var(--soft)}.copy h3{font-size:19px;margin:22px 0 6px}
+.empty{padding:30px;border:1px dashed var(--line);border-radius:14px;color:var(--mut)}
+</style></head><body>
+<header><div class="w"><a class="logo" href="/">Random Names</a><nav><a href="/">Countries</a></nav></div></header>
+<main class="w"><h1>Names from around the world</h1><p class="lead">Pick a country, then browse boy names, girl names, random names and more.</p><div class="grid"><a class="card" href="/united-states/"><b>United States</b><span>American names</span></a><a class="card" href="/united-kingdom/"><b>United Kingdom</b><span>British names</span></a><a class="card" href="/canada/"><b>Canada</b><span>Canadian names</span></a><a class="card" href="/australia/"><b>Australia</b><span>Australian names</span></a><a class="card" href="/india/"><b>India</b><span>Indian names</span></a><a class="card" href="/philippines/"><b>Philippines</b><span>Filipino names</span></a><a class="card" href="/malaysia/"><b>Malaysia</b><span>Malaysian names</span></a><a class="card" href="/singapore/"><b>Singapore</b><span>Singaporean names</span></a><a class="card" href="/germany/"><b>Germany</b><span>German names</span></a><a class="card" href="/france/"><b>France</b><span>French names</span></a><a class="card" href="/italy/"><b>Italy</b><span>Italian names</span></a><a class="card" href="/sweden/"><b>Sweden</b><span>Swedish names</span></a><a class="card" href="/belgium/"><b>Belgium</b><span>Belgian names</span></a><a class="card" href="/poland/"><b>Poland</b><span>Polish names</span></a><a class="card" href="/czech-republic/"><b>Czech Republic</b><span>Czech names</span></a><a class="card" href="/china/"><b>China</b><span>Chinese names</span></a><a class="card" href="/taiwan/"><b>Taiwan</b><span>Taiwanese names</span></a><a class="card" href="/south-korea/"><b>South Korea</b><span>Korean names</span></a><a class="card" href="/thailand/"><b>Thailand</b><span>Thai names</span></a><a class="card" href="/vietnam/"><b>Vietnam</b><span>Vietnamese names</span></a><a class="card" href="/turkey/"><b>Turkey</b><span>Turkish names</span></a><a class="card" href="/saudi-arabia/"><b>Saudi Arabia</b><span>Saudi names</span></a><a class="card" href="/egypt/"><b>Egypt</b><span>Egyptian names</span></a><a class="card" href="/iran/"><b>Iran</b><span>Iranian names</span></a><a class="card" href="/morocco/"><b>Morocco</b><span>Moroccan names</span></a><a class="card" href="/uzbekistan/"><b>Uzbekistan</b><span>Uzbek names</span></a><a class="card" href="/brazil/"><b>Brazil</b><span>Brazilian names</span></a><a class="card" href="/mexico/"><b>Mexico</b><span>Mexican names</span></a></div><div class="copy"><h2 id="explore-names-by-country-and-naming-tradition">Explore names by country and naming tradition</h2>
+<p>Names from around the world brings together country-focused collections so visitors can move from a broad search to a more useful starting point. Explore given names, family names, random combinations, and selected cultural categories. The directory is designed for discovery: it helps you compare how names are written and used without suggesting that every person in a country shares one naming style.</p>
+<h2 id="how-can-you-choose-a-country-context-before-choosing-a-name">How can you choose a country context before choosing a name?</h2>
+<p>A country filter narrows the collection, but language and community are often the next important questions. India, Malaysia, Singapore, Belgium, and many other countries include several language communities. Even countries where one language is widely used have regional, historical, and family differences. Use the country page to understand the range, then open a category that matches your project.</p>
+<h2 id="how-can-you-use-name-lists-thoughtfully">How can you use name lists thoughtfully?</h2>
+<p>The collections can help writers develop characters, game designers name non-player characters, teachers prepare examples, and developers populate demo screens. A generated combination is not a verified person or an official national statistic. Avoid using sample names to impersonate real people, and do not infer someone’s nationality, religion, or ethnicity from a name alone.</p>
+<h2 id="why-country-labels-are-useful-but-limited">Why country labels are useful but limited?</h2>
+<p>Country-based browsing makes a large collection easier to navigate, but borders do not contain language or family history. A surname may be shared across neighboring countries, and a given name may have travelled through religion, migration, trade, or popular culture. Some families use a heritage language at home and another language in public life. Read the country label as a helpful filter, then use language and community context to make a more careful choice.</p>
+<h2 id="use-the-right-level-of-detail">Use the right level of detail</h2>
+<p>A casual search may only need a short list of possible names. A historical novel, a family-history project, or a public-facing educational resource needs more careful research. For those uses, record the original language, script, region, and period rather than relying on a broad national label. A single country can contain several naming systems, and a form that is correct in one community may not fit another.</p>
+<h2 id="keep-the-collection-useful-for-different-visitors">Keep the collection useful for different visitors</h2>
+<p>Some visitors arrive with a country already in mind, while others begin with a name type or a general interest in world names. A clear directory should support both routes. Country pages introduce the wider context, and category pages narrow the choice. The best result is not necessarily the rarest or most unusual name; it is the one that suits the visitor’s purpose and can be understood in its original setting.</p>
+<h2 id="a-quick-checklist-before-you-use-a-result">A quick checklist before you use a result</h2>
+<p>After generating or selecting a name, read the complete form rather than judging the first and last words separately. Check whether the spelling includes accents, tone marks, or characters that may be lost when copied. Confirm the likely pronunciation and name order for the intended language or community. If you are writing about meaning or origin, verify the exact form in a reliable reference. For fictional and demo use, keep the name clearly separate from real personal information. This simple review makes the directory more useful for writers, learners, and developers.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="which-name-examples-can-you-explore-across-the-directory">Which name examples can you explore across the directory?</h3>
+<p>Examples to explore include Liam, Noah, Theodore, James, Maverick, Jackson, Henry, Wyatt. Open the relevant country and category pages to compare how each form is used.</p>
+</div></main>
+<footer><div class="w">&copy; 2026 Random Names</div></footer></body></html>

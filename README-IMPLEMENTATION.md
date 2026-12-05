@@ -34,3 +34,19 @@ node --check assets/generator.js
 node --check assets/home.js
 ```
 Also follow `SEO-CHECKLIST.md` after deployment. Search Console ownership, indexing status, contact-form delivery and field Core Web Vitals require access to the live services and cannot be established by source-code checks.
+
+
+## December 2026 pre-launch content and theme update
+
+- Added explicit light/dark mode controls site-wide. The initial theme follows the visitor's operating-system preference; a manual choice is saved in browser local storage.
+- Expanded short country hub and generator editorial sections with practical, non-ranking guidance and examples already present in each page's collection.
+- Added worldwide random girl-name and boy-name collections with 550 unique entries each, compiled from the current country-specific collections. These pages do not claim that an entry is exclusive to one country or that the list is a popularity ranking.
+- Existing country-specific gender lists were not padded with names from unrelated countries. Their individual counts remain dependent on the curated source lists and should be expanded only with country-appropriate, verified entries.
+- Functional pages such as Contact and the 404 page intentionally remain concise rather than being padded to reach a word target.
+
+## December 2026 competitor-keyword update
+
+- Titles, meta descriptions, Open Graph/Twitter tags, H1 and CollectionPage schema names were updated on 156 pages using the competitor keyword export (name generator by country, `<nationality> name generator`, male/female name generator, surname generator, nickname generator).
+- All URLs, page body content, name lists, scripts and the sitemap are unchanged.
+- Keyword data was available for US, UK, Germany, France, China, Mexico and India. The other countries follow the same keyword pattern; refine them when country-specific keyword data is available.
+- Competitor keywords for Japan, fantasy, project/brand and "fake identity" names were not used because the site has no matching pages or intent.

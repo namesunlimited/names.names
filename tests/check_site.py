@@ -53,8 +53,8 @@ class PageParser(HTMLParser):
 
 html_files = sorted(ROOT.rglob("*.html"))
 errors = []
-if len(html_files) != 160:
-    errors.append(f"Expected 160 HTML pages after adding data-sources; found {len(html_files)}")
+if len(html_files) != 162:
+    errors.append(f"Expected 162 HTML pages after adding worldwide name collections; found {len(html_files)}")
 
 titles = {}
 schema_type_counts = {}
@@ -70,10 +70,10 @@ for path in html_files:
     for schema_type in schema_types: schema_type_counts[schema_type] = schema_type_counts.get(schema_type, 0) + 1
     if parser.generator: generator_pages += 1
     if rel == "index.html" and "WebSite" not in schema_types: errors.append("homepage: missing WebSite JSON-LD")
-    if rel.count("/") >= 1 and rel.split("/", 1)[0] not in {"about", "contact", "privacy-policy", "terms", "data-sources", "assets", "tests"}:
+    if rel.count("/") >= 1 and rel.split("/", 1)[0] not in {"about", "contact", "privacy-policy", "terms", "data-sources", "assets", "tests", "random-girl-names", "random-boy-names"}:
         if "BreadcrumbList" not in schema_types: errors.append(f"{rel}: missing BreadcrumbList JSON-LD")
         if "CollectionPage" not in schema_types: errors.append(f"{rel}: missing CollectionPage JSON-LD")
-    if rel.count("/") == 1 and rel.split("/")[0] not in {"about", "contact", "privacy-policy", "terms", "data-sources", "assets", "tests"}:
+    if rel.count("/") == 1 and rel.split("/")[0] not in {"about", "contact", "privacy-policy", "terms", "data-sources", "assets", "tests", "random-girl-names", "random-boy-names"}:
         if 'class="source-note"' not in text: errors.append(f"{rel}: country hub missing source/methodology note")
     title = re.search(r"<title>(.*?)</title>", text, re.I | re.S)
     if not title: errors.append(f"{rel}: missing title")
@@ -118,11 +118,11 @@ except Exception as exc:
     errors.append(f"sitemap parse failed: {exc}")
 
 countries = [p for p in ROOT.iterdir() if p.is_dir() and (p / "index.html").exists()
-             and p.name not in {"about", "contact", "privacy-policy", "terms", "data-sources", "assets", "tests"}]
+             and p.name not in {"about", "contact", "privacy-policy", "terms", "data-sources", "assets", "tests", "random-girl-names", "random-boy-names"}]
 if len(countries) != 28: errors.append(f"Expected 28 country hubs, found {len(countries)}")
-if generator_pages != 125: errors.append(f"Expected 125 generator pages, found {generator_pages}")
-if schema_type_counts.get("CollectionPage", 0) != 153: errors.append(f"Expected 153 CollectionPage schemas, found {schema_type_counts.get('CollectionPage', 0)}")
-if schema_type_counts.get("BreadcrumbList", 0) != 154: errors.append(f"Expected 154 BreadcrumbList schemas, found {schema_type_counts.get('BreadcrumbList', 0)}")
+if generator_pages != 127: errors.append(f"Expected 127 generator pages, found {generator_pages}")
+if schema_type_counts.get("CollectionPage", 0) != 155: errors.append(f"Expected 155 CollectionPage schemas, found {schema_type_counts.get('CollectionPage', 0)}")
+if schema_type_counts.get("BreadcrumbList", 0) != 156: errors.append(f"Expected 156 BreadcrumbList schemas, found {schema_type_counts.get('BreadcrumbList', 0)}")
 if schema_type_counts.get("WebSite", 0) != 1: errors.append(f"Expected one WebSite schema, found {schema_type_counts.get('WebSite', 0)}")
 random_pages = list(ROOT.glob("*/random-names/index.html"))
 for path in random_pages:
@@ -136,6 +136,19 @@ for required in ["const pool = getFilteredItems()", "No matching names found.", 
 home_source = (ROOT / "assets/home.js").read_text(encoding="utf-8")
 if "country_open" not in home_source: errors.append("home.js: missing country_open event")
 
+# Site-wide theme and worldwide name collections.
+for slug, expected in [("random-girl-names", 550), ("random-boy-names", 550)]:
+    page = ROOT / slug / "index.html"
+    if not page.exists(): errors.append(f"missing worldwide collection {slug}")
+    else:
+        text = page.read_text(encoding="utf-8")
+        rows = len(re.findall(r'<li data-n=', text))
+        if rows != expected: errors.append(f"{slug}: expected {expected} name rows, found {rows}")
+        if '/assets/theme.js' not in text: errors.append(f"{slug}: missing theme toggle script")
+for path in html_files:
+    text = path.read_text(encoding="utf-8")
+    if '/assets/theme.js' not in text: errors.append(f"{path.relative_to(ROOT)}: missing theme toggle script")
+if not (ROOT / "assets/theme.js").exists(): errors.append("missing shared theme.js")
 if errors:
     print("FAIL")
     print("\n".join(f"- {error}" for error in errors))
